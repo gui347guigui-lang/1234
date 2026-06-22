@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}AniManga - 动漫推荐系统{% endblock %}
+{% block content %}
+<!-- Hero Section with Carousel -->
+<section class="hero">
+    <div class="carousel" id="heroCarousel">
+        <div class="carousel-track" id="carouselTrack">
+            <!-- Carousel items will be loaded by JS -->
+        </div>
+        <div class="carousel-overlay">
+            <div class="carousel-content">
+                <h1 class="hero-title">探索动漫世界</h1>
+                <p class="hero-subtitle">基于Bilibili海量数据的智能推荐系统</p>
+                <div class="hero-actions">
+                    <a href="/anime" class="btn btn-primary btn-lg">浏览动画</a>
+                    <a href="/manga" class="btn btn-outline btn-lg">浏览漫画</a>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-controls">
+            <button class="carousel-btn carousel-prev" onclick="moveCarousel(-1)">&#10094;</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <button class="carousel-btn carousel-next" onclick="moveCarousel(1)">&#10095;</button>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Sections -->
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">🔥 热门动画</h2>
+        <a href="/anime" class="section-more">查看更多 →</a>
+    </div>
+    <div class="card-grid" id="featuredAnime">
+        <div class="loading-spinner"></div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="section-header">
+        <h2 class="section-title">📚 热门漫画</h2>
+        <a href="/manga" class="section-more">查看更多 →</a>
+    </div>
+    <div class="card-grid" id="featuredManga">
+        <div class="loading-spinner"></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">🏆 高分推荐</h2>
+        <a href="/anime" class="section-more">查看更多 →</a>
+    </div>
+    <div class="card-grid" id="topRatedAnime">
+        <div class="loading-spinner"></div>
+    </div>
+</section>
+
+<section class="section section-cta">
+    <div class="cta-content">
+        <h2>开始你的动漫之旅</h2>
+        <p>注册账号即可评分、收藏、获取个性化推荐</p>
+        <button class="btn btn-primary btn-lg" onclick="showAuthModal()">立即注册</button>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/carousel.js"></script>
+<script>
+loadFeaturedAnime();
+loadFeaturedManga();
+loadTopRated();
+</script>
+{% endblock %}

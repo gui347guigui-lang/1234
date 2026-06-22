@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}动画列表 - AniManga{% endblock %}
+{% block content %}
+<section class="page-header">
+    <h1>动画列表</h1>
+    <p>浏览所有Bilibili收录的动画作品</p>
+</section>
+
+<section class="section">
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label>排序：</label>
+            <select id="sortSelect" onchange="loadAnime(1)">
+                <option value="rating">评分最高</option>
+                <option value="plays">播放量最高</option>
+                <option value="name">名称排序</option>
+            </select>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="animeSearch" placeholder="搜索动画名称..." onkeydown="if(event.key==='Enter') loadAnime(1)">
+            <button class="btn btn-primary btn-sm" onclick="loadAnime(1)">搜索</button>
+        </div>
+    </div>
+    <div class="card-grid" id="animeGrid">
+        <div class="loading-spinner"></div>
+    </div>
+    <div class="pagination" id="animePagination"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentAnimePage = 1;
+function loadAnime(page) {
+    currentAnimePage = page;
+    const search = document.getElementById('animeSearch').value;
+    const sort = document.getElementById('sortSelect').value;
+    const grid = document.getElementById('animeGrid');
+    grid.innerHTML = '<div class="loading-spinner"></div>';
+    fetch(`/api/anime?page=${page}&search=${encodeURIComponent(search)}&sort=${encodeURIComponent(sort)}`)
+        .then(r => r.json())
+        .then(data => {
+            grid.innerHTML = data.items.map(item => createCard(item, 'anime')).join('');
+            renderPagination('animePagination', data.total, data.page, data.per_page, loadAnime);
+        });
+}
+loadAnime(1);
+</script>
+{% endblock %}

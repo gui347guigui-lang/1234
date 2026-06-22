@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }} - 详情{% endblock %}
+{% block content %}
+<section class="detail-page">
+    <div class="detail-hero" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+        <div class="detail-hero-content">
+            <div class="detail-cover">
+                <img src="/api/image_proxy?url={{ item.cover_url | urlencode }}" alt="{{ item.name }}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 280%22><rect fill=%22%23333%22 width=%22200%22 height=%22280%22/><text x=%22100%22 y=%22140%22 text-anchor=%22middle%22 fill=%22%23666%22 font-size=%2216%22>无图片</text></svg>'">
+            </div>
+            <div class="detail-info">
+                <h1 class="detail-title">{{ item.name }}</h1>
+                <div class="detail-meta">
+                    {% if item_type == 'anime' %}
+                        <span class="meta-badge">⭐ {{ item.rating }}</span>
+                        <span class="meta-badge">📺 {{ item.plays }}</span>
+                        {% if item.brief_tags %}<span class="meta-badge">🏷️ {{ item.brief_tags }}</span>{% endif %}
+                    {% else %}
+                        <span class="meta-badge">🌏 {{ item.region }}</span>
+                        <span class="meta-badge">📌 {{ item.status }}</span>
+                        {% if item.chapters %}<span class="meta-badge">📖 {{ item.chapters }}话</span>{% endif %}
+                        {% if item.author %}<span class="meta-badge">✍️ {{ item.author[:30] }}</span>{% endif %}
+                    {% endif %}
+                </div>
+                <div class="detail-actions">
+                    <button class="btn btn-primary" onclick="showRatingModal('{{ item_type }}', {{ item.id }}, '{{ item.name|e }}')">⭐ 评分</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-body">
+        <div class="detail-section">
+            <h2>作品简介</h2>
+            <p class="detail-desc">{{ item.description or '暂无简介' }}</p>
+        </div>
+
+        {% if item_type == 'anime' and item.voice_cast %}
+        <div class="detail-section">
+            <h2>声优阵容</h2>
+            <p>{{ item.voice_cast }}</p>
+        </div>
+        {% endif %}
+
+        {% if item_type == 'manga' %}
+        <div class="detail-section">
+            <h2>作品信息</h2>
+            <div class="info-grid">
+                {% if item.author %}<div class="info-item"><strong>作者：</strong>{{ item.author }}</div>{% endif %}
+                {% if item.publisher %}<div class="info-item"><strong>出版社：</strong>{{ item.publisher }}</div>{% endif %}
+                {% if item.region %}<div class="info-item"><strong>地区：</strong>{{ item.region }}</div>{% endif %}
+                {% if item.status %}<div class="info-item"><strong>状态：</strong>{{ item.status }}</div>{% endif %}
+                {% if item.chapters %}<div class="info-item"><strong>话数：</strong>{{ item.chapters }}</div>{% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="detail-section">
+            <h2>推荐更多</h2>
+            <div class="card-grid" id="relatedItems">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    {% if item.cover_url %}
+    <div class="detail-bg" style="background-image: url('/api/image_proxy?url={{ item.cover_url | urlencode }}')"></div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Load related items
+{% if item_type == 'anime' %}
+fetch('/api/anime/random?limit=6').then(r=>r.json()).then(items=>{
+    document.getElementById('relatedItems').innerHTML = items.map(i=>createCard(i,'anime')).join('');
+});
+{% else %}
+fetch('/api/manga/random?limit=6').then(r=>r.json()).then(items=>{
+    document.getElementById('relatedItems').innerHTML = items.map(i=>createCard(i,'manga')).join('');
+});
+{% endif %}
+</script>
+{% endblock %}

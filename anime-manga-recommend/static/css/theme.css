@@ -1,0 +1,245 @@
+﻿/* ─── Cherry Blossom Falling Petals ─── */
+.sakura-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+}
+
+.sakura-petal {
+    position: absolute;
+    top: -30px;
+    width: 16px;
+    height: 16px;
+    background: #ffb7c5;
+    border-radius: 50% 0;
+    opacity: 0.7;
+    animation: sakuraFall linear infinite;
+}
+.sakura-petal:nth-child(1) { left: 5%; width: 14px; height: 14px; animation-duration: 10s; animation-delay: 0s; opacity: 0.6; }
+.sakura-petal:nth-child(2) { left: 15%; width: 18px; height: 18px; animation-duration: 12s; animation-delay: 2s; opacity: 0.5; }
+.sakura-petal:nth-child(3) { left: 25%; width: 12px; height: 12px; animation-duration: 8s; animation-delay: 4s; opacity: 0.7; }
+.sakura-petal:nth-child(4) { left: 35%; width: 16px; height: 16px; animation-duration: 11s; animation-delay: 1s; opacity: 0.5; }
+.sakura-petal:nth-child(5) { left: 45%; width: 15px; height: 15px; animation-duration: 9s; animation-delay: 3s; opacity: 0.6; }
+.sakura-petal:nth-child(6) { left: 55%; width: 13px; height: 13px; animation-duration: 13s; animation-delay: 0.5s; opacity: 0.4; }
+.sakura-petal:nth-child(7) { left: 65%; width: 17px; height: 17px; animation-duration: 7s; animation-delay: 5s; opacity: 0.6; }
+.sakura-petal:nth-child(8) { left: 75%; width: 11px; height: 11px; animation-duration: 10s; animation-delay: 3.5s; opacity: 0.5; }
+.sakura-petal:nth-child(9) { left: 85%; width: 14px; height: 14px; animation-duration: 9s; animation-delay: 1.5s; opacity: 0.7; }
+.sakura-petal:nth-child(10) { left: 92%; width: 16px; height: 16px; animation-duration: 11s; animation-delay: 4.5s; opacity: 0.5; }
+.sakura-petal:nth-child(11) { left: 10%; width: 15px; height: 15px; animation-duration: 8.5s; animation-delay: 6s; opacity: 0.6; }
+.sakura-petal:nth-child(12) { left: 40%; width: 12px; height: 12px; animation-duration: 12s; animation-delay: 2.5s; opacity: 0.5; }
+.sakura-petal:nth-child(13) { left: 60%; width: 14px; height: 14px; animation-duration: 9.5s; animation-delay: 7s; opacity: 0.4; }
+.sakura-petal:nth-child(14) { left: 80%; width: 16px; height: 16px; animation-duration: 10.5s; animation-delay: 1.2s; opacity: 0.6; }
+.sakura-petal:nth-child(15) { left: 50%; width: 13px; height: 13px; animation-duration: 7.5s; animation-delay: 5.5s; opacity: 0.7; }
+
+@keyframes sakuraFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg) scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg) scale(0.3);
+        opacity: 0;
+    }
+}
+
+/* ─── Anime-Style AI Avatar ─── */
+.ai-ball {
+    position: relative;
+}
+.ai-ball-anime {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.ai-ball-anime-face {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fce4ec, #ffe0ec);
+}
+/* Anime hair */
+.ai-ball-anime-hair {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    height: 28px;
+    background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+    border-radius: 28px 28px 0 0;
+    z-index: 2;
+}
+.ai-ball-anime-hair::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 4px;
+    right: 4px;
+    height: 10px;
+    background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+    border-radius: 0 0 8px 8px;
+}
+/* Hair bangs */
+.ai-ball-anime-hair::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 10px;
+    width: 14px;
+    height: 14px;
+    background: #8e24aa;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    transform: rotate(0deg);
+    z-index: 3;
+}
+/* Anime eyes */
+.ai-ball-anime-eye-l, .ai-ball-anime-eye-r {
+    position: absolute;
+    top: 20px;
+    width: 10px;
+    height: 12px;
+    background: #4a148c;
+    border-radius: 50%;
+    z-index: 3;
+}
+.ai-ball-anime-eye-l { left: 12px; }
+.ai-ball-anime-eye-r { right: 12px; }
+/* Eye highlights */
+.ai-ball-anime-eye-l::after, .ai-ball-anime-eye-r::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+}
+/* Anime blush */
+.ai-ball-anime-blush-l, .ai-ball-anime-blush-r {
+    position: absolute;
+    top: 28px;
+    width: 8px;
+    height: 6px;
+    background: rgba(255, 100, 150, 0.5);
+    border-radius: 50%;
+    z-index: 3;
+}
+.ai-ball-anime-blush-l { left: 8px; }
+.ai-ball-anime-blush-r { right: 8px; }
+/* Anime mouth - cute smile */
+.ai-ball-anime-mouth {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 5px;
+    border-bottom: 2px solid #e57373;
+    border-radius: 0 0 8px 8px;
+    z-index: 3;
+}
+/* Hair ribbon */
+.ai-ball-anime-ribbon {
+    position: absolute;
+    top: -2px;
+    right: 0px;
+    width: 16px;
+    height: 12px;
+    background: linear-gradient(135deg, #e91e63, #f06292);
+    border-radius: 50% 50% 0 0;
+    transform: rotate(15deg);
+    z-index: 4;
+}
+
+/* ─── Overall Beautification ─── */
+/* Gradient border cards */
+.card {
+    position: relative;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+}
+.card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--radius);
+    padding: 1px;
+    background: linear-gradient(135deg, transparent 40%, var(--accent-pink), var(--accent-blue), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+.card:hover::before {
+    opacity: 1;
+}
+
+/* Animated title gradient */
+.hero-title {
+    background-size: 200% auto;
+    animation: shimmerTitle 4s ease-in-out infinite;
+}
+@keyframes shimmerTitle {
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+}
+
+/* Glowing accents for ratings */
+.card-rating {
+    color: #ffcc00;
+    text-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+}
+
+/* Section title with accent underline */
+.section-title {
+    position: relative;
+    display: inline-block;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-pink), var(--accent-blue));
+    border-radius: 2px;
+}
+
+/* Navbar subtle glow */
+.navbar {
+    box-shadow: 0 1px 20px rgba(251, 114, 153, 0.08);
+}
+
+/* Smooth scrollbar for the whole site */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Light theme adjustments for new elements */
+body.light-theme .card::before {
+    opacity: 0;
+}
+body.light-theme .card:hover::before {
+    opacity: 1;
+}
+body.light-theme .section-title::after {
+    background: linear-gradient(90deg, var(--accent-pink), var(--accent-blue));
+}
+body.light-theme .ai-ball-anime-face {
+    background: linear-gradient(135deg, #fce4ec, #ffe0ec);
+}

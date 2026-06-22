@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}可视化 - AniManga{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>可视化</h1>
+    <p>浏览动画与漫画的数据概览</p>
+</section>
+
+<section class="section visualization-page">
+    <div class="vis-summary" id="visSummary"></div>
+
+    <div class="vis-grid">
+        <div class="vis-panel">
+            <div class="vis-panel-head">
+                <h2>动画评分分布</h2>
+            </div>
+            <div class="vis-bar-list" id="animeRatingBins"></div>
+        </div>
+
+        <div class="vis-panel">
+            <div class="vis-panel-head">
+                <h2>漫画地区分布</h2>
+            </div>
+            <div class="vis-bar-list" id="mangaRegions"></div>
+        </div>
+    </div>
+
+    <div class="vis-grid">
+        <div class="vis-panel">
+            <div class="vis-panel-head">
+                <h2>播放量最高动画</h2>
+            </div>
+            <div class="vis-rank-list" id="topAnime"></div>
+        </div>
+
+        <div class="vis-panel">
+            <div class="vis-panel-head">
+                <h2>漫画作者热度</h2>
+            </div>
+            <div class="vis-bar-list" id="topMangaAuthors"></div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadVisualization() {
+    const res = await fetch('/api/visualization/stats');
+    const data = await res.json();
+    const summary = document.getElementById('visSummary');
+    summary.innerHTML = [
+        ['动画总数', data.summary.anime_total],
+        ['漫画总数', data.summary.manga_total],
+        ['有封面动画', data.summary.anime_with_cover],
+        ['有封面漫画', data.summary.manga_with_cover]
+    ].map(item => `
+        <div class="vis-stat">
+            <div class="vis-stat-label">${item[0]}</div>
+            <div class="vis-stat-value">${item[1]}</div>
+        </div>
+    `).join('');
+
+    function renderBars(containerId, items, suffix='') {
+        const max = Math.max(...items.map(i => i.count || 0), 1);
+        document.getElementById(containerId).innerHTML = items.map(item => `
+            <div class="vis-bar-row">
+                <div class="vis-bar-label">${item.label}</div>
+                <div class="vis-bar-track">
+                    <div class="vis-bar-fill" style="width:${(item.count || 0) / max * 100}%"></div>
+                </div>
+                <div class="vis-bar-value">${item.count}${suffix}</div>
+            </div>
+        `).join('');
+    }
+
+    renderBars('animeRatingBins', data.anime_rating_bins);
+    renderBars('mangaRegions', data.manga_regions);
+    renderBars('topMangaAuthors', data.top_manga_authors);
+
+    const topAnime = document.getElementById('topAnime');
+    topAnime.innerHTML = data.top_anime.map((item, index) => `
+        <div class="vis-rank-row">
+            <div class="vis-rank-no">${index + 1}</div>
+            <div class="vis-rank-main">
+                <div class="vis-rank-title">${item.name}</div>
+                <div class="vis-rank-sub">${item.rating || '暂无评分'} · ${item.plays || '暂无播放量'}</div>
+                <div class="vis-rank-track">
+                    <div class="vis-rank-fill" style="width:${Math.max(12, Math.min(100, (item.play_count || 0) / data.top_anime[0].play_count * 100))}%"></div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+loadVisualization();
+</script>
+{% endblock %}

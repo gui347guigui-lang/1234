@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}漫画列表 - AniManga{% endblock %}
+{% block content %}
+<section class="page-header">
+    <h1>漫画列表</h1>
+    <p>浏览所有Bilibili收录的漫画作品</p>
+</section>
+
+<section class="section">
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label>地区：</label>
+            <select id="regionSelect" onchange="loadManga(1)">
+                <option value="">全部</option>
+                <option value="国漫">国漫</option>
+                <option value="日漫">日漫</option>
+                <option value="韩漫">韩漫</option>
+                <option value="其他">其他</option>
+            </select>
+            <label>状态：</label>
+            <select id="statusSelect" onchange="loadManga(1)">
+                <option value="">全部</option>
+                <option value="已完结">已完结</option>
+                <option value="连载中">连载中</option>
+            </select>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="mangaSearch" placeholder="搜索漫画名称/作者..." onkeydown="if(event.key==='Enter') loadManga(1)">
+            <button class="btn btn-primary btn-sm" onclick="loadManga(1)">搜索</button>
+        </div>
+    </div>
+    <div class="card-grid" id="mangaGrid">
+        <div class="loading-spinner"></div>
+    </div>
+    <div class="pagination" id="mangaPagination"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function loadManga(page) {
+    const search = document.getElementById('mangaSearch').value;
+    const region = document.getElementById('regionSelect').value;
+    const status = document.getElementById('statusSelect').value;
+    const grid = document.getElementById('mangaGrid');
+    grid.innerHTML = '<div class="loading-spinner"></div>';
+    let url = `/api/manga?page=${page}&search=${encodeURIComponent(search)}`;
+    if (region) url += `&region=${encodeURIComponent(region)}`;
+    if (status) url += `&status=${encodeURIComponent(status)}`;
+    fetch(url).then(r => r.json()).then(data => {
+        grid.innerHTML = data.items.map(item => createCard(item, 'manga')).join('');
+        renderPagination('mangaPagination', data.total, data.page, data.per_page, loadManga);
+    });
+}
+loadManga(1);
+</script>
+{% endblock %}
